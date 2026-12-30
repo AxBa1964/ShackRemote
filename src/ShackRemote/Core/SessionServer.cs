@@ -373,6 +373,7 @@ public sealed class SessionServer : IDisposable
                 _output = output;
                 Interlocked.Exchange(ref _failures, 0);
                 _lastError = null;
+                InputInjector.WakeDisplays();   // Monitore könnten im Standby sein
                 StartLocked();
             }
         }
@@ -452,6 +453,7 @@ public sealed class SessionServer : IDisposable
                 _ = _conn.SendControlAsync(new ControlMessage { Type = "VideoError", Text = $"{message} – wird neu versucht" });
             }
             _lastError = message;
+            InputInjector.WakeDisplays();   // häufigste Ursache ohne Desktopwechsel: Monitor-Standby
 
             _ = Task.Run(async () =>
             {

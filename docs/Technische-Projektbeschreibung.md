@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 1.2.1 |
-| **Stand** | 12.11.2026 |
+| **Version** | 1.2.2 |
+| **Stand** | 30.12.2026 |
 | **Autor** | Axel Baruschke, DK7EE – dk7ee@darc.de |
 | **Lizenz** | GNU GPL v3 |
 | **Repository** | https://github.com/AxBa1964/ShackRemote |
@@ -272,7 +272,8 @@ flowchart LR
 
 - `VideoChannel` (in `SessionServer`) startet/ersetzt den `ScreenEncoder` beim Monitorwechsel und baut die Aufnahme
   nach Zugriffsverlust (Sperrbildschirm, Auflösungswechsel, UAC: `DXGI_ERROR_ACCESS_LOST`) neu auf:
-  erste drei Versuche nach 0,3 s, danach alle 2 s.
+  erste drei Versuche nach 0,3 s, danach alle 2 s. Beim Start und vor jedem neuen Versuch weckt
+  `InputInjector.WakeDisplays` die Monitore (Maus 1 Pixel hin und zurück).
 - `DxgiOutputs.List()` zählt alle Monitore **aller** Grafikkarten (Index = laufende Nummer, Adapter/Output für ddagrab,
   Hersteller für die Encoder-Wahl, Lage auf dem Desktop).
 - Während der Sitzung prüft der Server alle 3 s die Monitore (Signatur aus Adapter/Output/Lage/Größe/Haupt).
@@ -463,6 +464,7 @@ dotnet run --project src\ShackRemote -- /client
 |---|---|---|
 | `h264_qsv`: „MFX session -9“ | oneVPL-Loader von hwcontext passt nicht zu avcodec (DLL-Fassung) | Loader für `avcodec_open2` auf `null` (siehe 4.1) |
 | `AcquireNextFrame failed: 887a0026` | `DXGI_ERROR_ACCESS_LOST` (Sperrbildschirm, Auflösung, UAC) | `VideoChannel` baut die Aufnahme neu auf |
+| Schwarzes Bild, „Monitor … öffnen: Operation not permitted (-1)“ | Monitore im Standby: Desktop Duplication wird verweigert; ohne Bild sendet der Client keine Mausbewegungen | Seit 1.2.2 weckt der Server die Monitore selbst |
 | Win+L am Laptop sperrt den Laptop | Windows lässt Win+L/Strg+Alt+Entf nicht abfangen | Menü „…“: Sperren / Strg+Alt+Entf über den Server |
 | Agent-Fenster geht nach dem Schließen nach ~1 s wieder auf | Schließen beendete den Agenten, der Dienst startet ihn alle 2 s neu | Seit 1.2.1 kein normales Fenster mehr; „X“ blendet nur aus |
 | Fehler 1400 „Fensterhandle“ beim Verbinden | `Button.Image` im `HandleCreated` gesetzt → Neuaufbau während `CreateControl` | Bilder vor dem Anlegen der Fenster setzen |

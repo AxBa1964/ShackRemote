@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Projekt** | ShackRemote – Fernsteuerung des Shack-PCs |
-| **Version** | 1.2.1 |
+| **Version** | 1.2.2 |
 | **Stand** | 12.11.2026 |
 | **Autor / Verantwortlich** | Axel Baruschke, DK7EE – dk7ee@darc.de |
 | **Lizenz** | GNU General Public License, Version 3 |
@@ -261,3 +261,4 @@ ShackRemote am Shack-PC normal starten und „Server“ wählen → Verwaltungsf
 | 11.11.2026 | 1.1 | Stufe 2: Tailscale-Suche, Verwaltung der Dienst-Einstellungen, gekoppelte Geräte, Monitor-Hotplug |
 | 12.11.2026 | 1.2 | Kopplungssperre, GPL v3, Bereinigung für die Veröffentlichung, Projektdokumentation |
 | 15.11.2026 | 1.2.1 | Agent ohne Fenster (Symbol im Infobereich), Kopplungscode als eigenes Fenster, Titel „Verwaltung“ |
+| 30.12.2026 | 1.2.2 | Server weckt Monitore im Standby beim Anfordern des Bildes |

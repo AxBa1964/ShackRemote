@@ -59,6 +59,25 @@ public static class InputInjector
         Queue.Add(ReleaseAllNow);
     }
 
+    /// <summary>
+    /// Monitore aus dem Standby holen: Maus um einen Pixel hin und zurück bewegen. Im Standby verweigert Windows
+    /// die Bildschirmaufnahme ("Operation not permitted"), und der Client sendet ohne Bild keine Mausbewegungen.
+    /// </summary>
+    public static void WakeDisplays()
+    {
+        _ = Worker.Value;
+        Queue.Add(() =>
+        {
+            foreach (int dx in new[] { 1, -1 })
+            {
+                var input = new INPUT { type = INPUT_MOUSE };
+                input.u.mi.dx = dx;
+                input.u.mi.dwFlags = MOUSEEVENTF_MOVE;
+                Send(input);
+            }
+        });
+    }
+
     private static void ApplyNow(ReadOnlySpan<byte> msg, MonitorInfo? monitor)
     {
         if (msg.Length == 0) return;

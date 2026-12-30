@@ -55,6 +55,12 @@ Ergebnis: `publish\setup\ShackRemote-Setup-<Version>.exe` – eine Datei, läuft
 - **Deinstallieren:** über Windows-Einstellungen → Apps; Dienst und Firewall-Regel werden entfernt.
   Kopplungen und Einstellungen (`C:\ProgramData\ShackRemote`, `%APPDATA%\ShackRemote`) bleiben liegen.
 
+## Neu in 1.2.2
+
+- **Monitore wecken:** Sind die Monitore des Shack-PCs im Standby, verweigert Windows die Bildschirmaufnahme
+  (schwarzes Bild, „Operation not permitted“). Der Server weckt sie jetzt beim Anfordern des Bildes und nach
+  jedem Aufnahmefehler mit einer Mausbewegung um einen Pixel hin und zurück.
+
 ## Neu in 1.2.1
 
 - **Dienstbetrieb ohne Fenster:** Der Agent zeigt nur noch ein Symbol im Infobereich der Taskleiste
